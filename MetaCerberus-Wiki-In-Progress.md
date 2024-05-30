@@ -186,7 +186,8 @@ metacerberus.py --fraggenescan human.fna --hmm KOFam_eukaryote --dir_out human_k
 conda activate metacerberus
 metacerberus.py --prodigal lambda.fna --hmm VOG, PHROG --dir_out lambda_vir-only_dir
 ```
-- NOTE: You can pick any single database you want for your analysis including KOFam_all, COG, VOG, PHROG, CAZy or specific KO databases for eukaryotes and prokaryotes (KOFam_eukaryote or KOFam_prokaryote).
+>[!Note] 
+> You can pick any single database you want for your analysis including KOFam_all, COG, VOG, PHROG, CAZy or specific KO databases for eukaryotes and prokaryotes (KOFam_eukaryote or KOFam_prokaryote).
 
 #### Custom HMM
 ```bash
@@ -249,7 +250,8 @@ conda activate metacerberus
 metacerberus.py --super [input_folder]  --pacbio/--nanopore/--illumina --meta --dir_out [out_folder]
 ```
 
-- Note: Fraggenescan will work for prokaryotes and viruses/bacteriophage but prodigal will not work well for eukaryotes. 
+> [!Note] 
+> Fraggenescan will work for prokaryotes and viruses/bacteriophage but prodigal will not work well for eukaryotes. 
 
 ## Prerequisites and dependencies
 
@@ -313,7 +315,9 @@ To run a custom database, you need a HMM containing the protein family of intere
 
 ## MetaCerberus Options
 
-- If the metacerberus environment is not used, make sure the dependencies are in PATH or specified in the config file.
+> [!Important] 
+> If the MetaCerberus environment is not used, make sure the dependencies are in PATH or specified in the config file.
+
 - Run metacerberus.py with the options required for your project.
 
 ```bash
@@ -386,7 +390,7 @@ optional arguments:
   --adapters ADAPTERS   FASTA File containing adapter sequences for trimming
   --qc_seq QC_SEQ       FASTA File containing control sequences for decontamination
 
-Args that start with '--' can also be set in a config file (specified via -c). Config file syntax allows: key=value, flag=true, stuff=[a,b,c] (for details, see syntax at
+Arguments (options) that start with '--' can also be set in a config file (specified via -c). Config file syntax allows: key=value, flag=true, stuff=[a,b,c] (for details, see syntax at
 https://goo.gl/R74nmi). In general, command-line values override config file values which override defaults.
 ```
 
@@ -407,9 +411,11 @@ https://goo.gl/R74nmi). In general, command-line values override config file val
 
 ### GAGE / PathView
 
-After processing the HMM files MetaCerberus calculates a KO (KEGG Orthology) counts table from KEGG/FOAM for processing through GAGE and PathView.
-GAGE is recommended for pathway enrichment followed by PathView for visualize the metabolic pathways. A "class" file is required through the --class option to run this analysis. 
-As we are unsure which comparisons you want to make thus you have to make a class.tsv so the code will know the comparisons you want to make. 
+- After processing the HMM files MetaCerberus calculates a KO (KEGG Orthology) counts table from KEGG/FOAM for processing through GAGE and PathView.
+- GAGE is recommended for pathway enrichment followed by PathView for visualizing the metabolic pathways. A "class" file is required through the ```--class``` option to run this analysis. 
+
+> [!Tip]
+> As we are unsure which comparisons you want to make thus, you have to make a class.tsv so the code will know the comparisons you want to make. 
 
 #### For example (class.tsv):
 | Sample  |   Class      |
@@ -417,22 +423,24 @@ As we are unsure which comparisons you want to make thus you have to make a clas
 | 1A      | rhizobium    |
 | 1B      | non-rhizobium|
 
-The output is saved under the step_10-visualizeData/combined/pathview folder. Also, at least 4 samples need to be used for this type of analysis.  
+- The output is saved under the step_10-visualizeData/combined/pathview folder. Also, **at least 4 samples** need to be used for this type of analysis.  
   
-GAGE and PathView also require internet access to be able to download information from a database. MetaCerberus will save a bash script 'run_pathview.sh' in the step_10-visualizeData/combined/pathview directory along with the KO Counts tsv files and the class file for running manualy in case MetaCerberus was run on a cluster without access to the internet.
+- GAGE and PathView also **require internet access** to be able to download information from a database. 
+- MetaCerberus will save a bash script 'run_pathview.sh' in the step_10-visualizeData/combined/pathview directory along with the KO Counts tsv files and the class file for running manually in case MetaCerberus was run on a cluster without access to the internet.
 
 ### Multiprocessing / Multi-Computing with RAY
 
-MetaCerberus uses Ray for distributed processing. This is compatible with both multiprocessing on a single node (computer) or multiple nodes in a cluster.  
-MetaCerberus has been tested on a cluster using Slurm <https://github.com/SchedMD/slurm>.  
+- MetaCerberus uses Ray for distributed processing. This is compatible with both multiprocessing on a single node (computer) or multiple nodes in a cluster.  
+MetaCerberus has been tested on a cluster using [Slurm](https://github.com/SchedMD/slurm).  
   
-A script has been included to facilitate running MetaCerberus on Slurm. To use MetaCerberus on a Slurm cluster, setup your slurm script and run it using sbatch.  
+>[!Important] 
+> A script has been included to facilitate running MetaCerberus on Slurm. To use MetaCerberus on a Slurm cluster, setup your slurm script and run it using ```sbatch```.  
 
 ```bash
 sbatch example_script.sh
 ```
 
-example script:  
+Example Script:  
 
 ```bash
 #!/usr/bin/env bash
@@ -471,11 +479,11 @@ echo ""
 
 ## DESeq2 and Edge2 Type I errors
 
-Both edgeR and DeSeq2 R have the highest sensitivity when compared to other algorithms that control type-I error when the FDR was at or below 0.1. EdgeR and DESeq2 all perform fairly well in simulation and via data splitting (so no parametric assumptions). Typical benchmarks will show limma having stronger FDR control across all types of datasets (it’s hard to beat the moderated t-test), and edgeR and DESeq2 having higher sensitivity for low counts (makes sense as limma has to filter these out / down-weight them to use the normal model on log counts). Further information about type I errors are present from Mike Love's vignette here [vignette](https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#multi-factor-designs)
+Both edgeR and DeSeq2 R have the highest sensitivity when compared to other algorithms that control type-I error when the FDR was at or below 0.1. EdgeR and DESeq2 all perform fairly well in simulation and via data splitting (so no parametric assumptions). Typical benchmarks will show limma having stronger FDR control across all types of datasets (it’s hard to beat the moderated t-test), and edgeR and DESeq2 having higher sensitivity for low counts (makes sense as limma has to filter these out / down-weight them to use the normal model on log counts). Further information about type I errors are present from Mike Love's vignette [here](https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#multi-factor-designs).
 
 ## Contributing to MetaCerberus and Fungene
 
-MetaCerberus as a community resource as recently acquired [FunGene](http://fungene.cme.msu.edu/), we welcome contributions of other experts expanding annotation of all domains of life (viruses, bacteria, archaea, eukaryotes).  Please send us an issue on our MetaCerberus GitHub [open an issue](https://github.com/raw-lab/metacerberus/issues); or email us we will fully annotate your genome, add suggested pathways/metabolisms of interest, make custom HMMs to be added to MetaCerberus and FunGene. 
+MetaCerberus as a community resource has recently acquired [FunGene](http://fungene.cme.msu.edu/), and we welcome contributions of other experts expanding annotation of all domains of life (viruses, bacteria, archaea, and eukaryotes).  Please [open an issue](https://github.com/raw-lab/metacerberus/issues) on our MetaCerberus GitHub or send us an email; we will fully annotate your genome, add suggested pathways/metabolisms of interest, and/or make custom HMMs to be added to MetaCerberus and FunGene. 
 
 ## Copyright  
 
