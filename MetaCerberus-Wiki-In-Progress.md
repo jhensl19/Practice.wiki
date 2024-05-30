@@ -157,31 +157,31 @@ metacerberus.py --setup
 
 ### Genome examples
 
-#### All databases
+#### &bull; All databases
 ```bash
 conda activate metacerberus
 metacerberus.py --prodigal lambda.fna --hmm ALL --dir_out lambda_dir
 ```
 
-#### Only KEGG/FOAM all
+#### &bull; Only KEGG/FOAM all
 ```bash
 conda activate metacerberus
 metacerberus.py --prodigal lambda.fna --hmm KOFam_all --dir_out lambda_ko-only_dir
 ```
 
-#### Only KEGG/FOAM prokaryotic centric
+#### &bull; Only KEGG/FOAM prokaryotic centric
 ```bash
 conda activate metacerberus
 metacerberus.py --prodigal ecoli.fna --hmm KOFam_prokaryote --dir_out ecoli_ko-only_dir
 ```
 
-#### Only KEGG/FOAM eukaryotic centric
+#### &bull; Only KEGG/FOAM eukaryotic centric
 ```bash
 conda activate metacerberus
 metacerberus.py --fraggenescan human.fna --hmm KOFam_eukaryote --dir_out human_ko-only_dir
 ```
 
-#### Only Viral/Phage databases
+#### &bull; Only Viral/Phage databases
 ```bash
 conda activate metacerberus
 metacerberus.py --prodigal lambda.fna --hmm VOG, PHROG --dir_out lambda_vir-only_dir
@@ -189,7 +189,7 @@ metacerberus.py --prodigal lambda.fna --hmm VOG, PHROG --dir_out lambda_vir-only
 >[!Note] 
 > You can pick any single database you want for your analysis including KOFam_all, COG, VOG, PHROG, CAZy or specific KO databases for eukaryotes and prokaryotes (KOFam_eukaryote or KOFam_prokaryote).
 
-#### Custom HMM
+#### &bull; Custom HMM
 ```bash
 conda activate metacerberus
 metacerberus.py --prodigal lambda.fna --hmm Custom.hmm --dir_out lambda_vir-only_dir
@@ -197,14 +197,14 @@ metacerberus.py --prodigal lambda.fna --hmm Custom.hmm --dir_out lambda_vir-only
   
 ### Illumina data
 
-#### Bacterial, Archaea and Bacteriophage metagenomes/metatranscriptomes
+#### &bull; Bacterial, Archaea and Bacteriophage metagenomes/metatranscriptomes
 
 ```bash
 conda activate metacerberus
 metacerberus.py --prodigal [input_folder] --illumina --meta --dir_out [out_folder] 
 ```
 
-#### Eukaryotes and Viruses metagenomes/metatranscriptomes
+#### &bull; Eukaryotes and Viruses metagenomes/metatranscriptomes
 
 ```bash
 conda activate metacerberus
@@ -213,14 +213,14 @@ metacerberus.py --fraggenescan [input_folder] --illumina --meta --dir_out [out_f
 
 ### Nanopore data
 
-#### Bacterial, Archaea and Bacteriophage metagenomes/metatranscriptomes
+#### &bull; Bacterial, Archaea and Bacteriophage metagenomes/metatranscriptomes
 
 ```bash
 conda activate metacerberus
 metacerberus.py --prodigal [input_folder]  --nanopore --meta --dir_out [out_folder]
 ```
 
-#### Eukaryotes and Viruses metagenomes/metatranscriptomes
+#### &bull; Eukaryotes and Viruses metagenomes/metatranscriptomes
 
 ```bash
 conda activate metacerberus
@@ -229,14 +229,14 @@ metacerberus.py --fraggenescan [input_folder] --nanopore --meta --dir_out [out_f
 
 ### PacBio data
 
-#### Microbial, Archaea and Bacteriophage metagenomes/metatranscriptomes
+#### &bull; Microbial, Archaea and Bacteriophage metagenomes/metatranscriptomes
 
 ```bash
 conda activate metacerberus
 metacerberus.py --prodigal [input_folder]  --pacbio --meta --dir_out [out_folder]
 ```
 
-#### Eukaryotes and Viruses metagenomes/metatranscriptomes
+#### &bull; Eukaryotes and Viruses metagenomes/metatranscriptomes
 
 ```bash
 conda activate metacerberus
@@ -324,7 +324,46 @@ To run a custom database, you need a HMM containing the protein family of intere
 >[!Note]
 > The following are different options/arguments to modify the execution of MetaCerberus.
 
-  
+#### **Setup arguments:**
+
+|Argument/Option    | Function [Default]   | Usage Format    | Accepted format |            Example (Type as one line)                 |
+|:----------  | :--------------------- | :------------------ | :------------------------ | :----------------------------- |
+|  ```--setup``` |  Setup additional dependencies [False]  |  ```--setup``` |  N/A  | ```metacerberus.py --setup```  |  
+| ```--update``` | Update downloaded databases [False] | ```--update``` | N/A | ```metacerberus.py --update```|
+| ```--list-db``` | List available and downloaded databases [False] | ```--list-db``` | N/A | ```metacerberus.py --list-db```  | 
+| ```--download``` | Downloads selected HMMs. Use the option ```--list-db``` for a list of available databases, default is to download all available databases | ```--download [DOWNLOAD ...]``` | ```--download [.HMM FILE]``` | ```--download path/to/example/directory.hmm```  |
+| ```--uninstall``` | Remove downloaded databases and FragGeneScan+ [False] | ```--uninstall``` | N/A | ```metacerberus.py --uninstall``` |
+
+#### **Input File Arguments:**
+
+>[!Important] 
+> **At least one** sequence is required.
+>
+> **Accepted formats**: [.fastq, .fq, .fasta, .fa, .fna, .ffn, .faa]
+>
+> _Example:_
+>   
+> - ```metacerberus.py --prodigal file1.fasta``` 
+> - ```metacerberus.py --config file.config```
+>
+> If a sequence is given in [.fastq, .fq] format, one of `--nanopore`, `--illumina`, or `--pacbio` **is required.**:
+>
+> **Option format interpretation:**
+>    
+> - ```--setup``` = accepts no additional options
+>
+> - ```--download DOWNLOAD``` = accepts one option, (represented by capitalized command 'DOWNLOAD')
+>
+> - ```--fraggenescan FRAGGENESCAN [FRAGGENESCAN...]``` = accepts one or greater options (represented by capitalized commands)
+
+|Argument/Option    | Function    | Usage Format    | Accepted format | # Options Accepted | Example (Type as one line)  |
+|:----------:  | :---------------------: | :------------------: | :------------------------: | :------- | :-----------------------------: |
+| ```-c``` or ```--config``` | Path to config file, command line takes priority | ```-c CONFIG``` or ```--config CONFIG``` | File Path??? | 1 | ```-c path/to/config``` |
+| ```--prodigal``` | Prokaryote nucleotide sequence (includes microbes, bacteriophage) | ```--prodigal PRODIGAL [PRODIGAL ...]``` | file | =>1 | ```--prodigal FILE1 FILE2...```|
+| ```--fraggenescan``` | Eukaryote nucleotide sequence (includes other viruses, works all around for everything) | ```--fraggenescan FRAGGENESCAN [FRAGGENESCAN ...]``` | file | =>1 | ```--fraggenescan FILE1 FILE2...```
+| ```--super``` | Run sequence in **both** `--prodigal` and `--fraggenescan` modes | `--super SUPER [SUPER ...]` | file | =>1 | ```--super FILE1 FILE2``` |
+|     
+   
 
 
 
