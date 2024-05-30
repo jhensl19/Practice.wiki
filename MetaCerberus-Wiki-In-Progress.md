@@ -271,8 +271,7 @@ metacerberus.py --super [input_folder]  --pacbio/--nanopore/--illumina --meta --
 
 ## MetaCerberus databases
 
-All pre-formatted databases are present at OSF 
-- [OSF](https://osf.io/3uz2j)
+All pre-formatted databases are present at [OSF](https://osf.io/3uz2j).
 
 ### Database sources
 
