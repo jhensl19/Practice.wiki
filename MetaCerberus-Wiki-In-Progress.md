@@ -136,7 +136,7 @@ metacerberus.py --setup
 ### Visualization of Outputs
 
 - We use Plotly to visualize the data
-- Once the program is executed the html reports with the visuals will be saved to the last step of the pipeline.
+- Once the program is finished running, the html reports with the visuals will be saved to the _last_ step of the pipeline.
 - The HTML files require plotly.js to be present. One has been provided in the package and is saved to the report folder.
 
 ## Annotation Rules
@@ -319,6 +319,15 @@ To run a custom database, you need a HMM containing the protein family of intere
 > If the MetaCerberus environment is not used, make sure the dependencies are in PATH or specified in the config file.
 
 - Run metacerberus.py with the options required for your project.
+
+### Usage of ```metacerberus.py```: 
+>[!Note]
+> The following are different options/arguments to modify the execution of MetaCerberus.
+
+  
+
+
+
 
 ```bash
 usage: metacerberus.py [--setup] [--update] [--list-db] [--download [DOWNLOAD ...]] [--uninstall] [-c CONFIG] [--prodigal PRODIGAL [PRODIGAL ...]]
