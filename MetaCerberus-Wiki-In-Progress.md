@@ -324,7 +324,7 @@ To run a custom database, you need a HMM containing the protein family of intere
 >[!Note]
 > The following are different options/arguments to modify the execution of MetaCerberus.
 
-#### **Setup arguments:**
+#### &bull; **Setup arguments:**
 
 |Argument/Option    | Function [Default]   | Usage Format    | Accepted format |            Example (Type as one line)                 |
 |:----------  | :--------------------- | :------------------ | :------------------------ | :----------------------------- |
@@ -334,7 +334,7 @@ To run a custom database, you need a HMM containing the protein family of intere
 | ```--download``` | Downloads selected HMMs. Use the option ```--list-db``` for a list of available databases, default is to download all available databases | ```--download [DOWNLOAD ...]``` | ```--download [.HMM FILE]``` | ```--download path/to/example/directory.hmm```  |
 | ```--uninstall``` | Remove downloaded databases and FragGeneScan+ [False] | ```--uninstall``` | N/A | ```metacerberus.py --uninstall``` |
 
-#### **Input File Arguments:**
+#### &bull; **Input File Arguments:**
 
 >[!Important] 
 > **At least one** sequence is required.
@@ -358,11 +358,45 @@ To run a custom database, you need a HMM containing the protein family of intere
 
 |Argument/Option    | Function    | Usage Format    | Accepted format | # Options Accepted | Example (Type as one line)  |
 |:----------:  | :---------------------: | :------------------: | :------------------------: | :------- | :-----------------------------: |
-| ```-c``` or ```--config``` | Path to config file, command line takes priority | ```-c CONFIG``` or ```--config CONFIG``` | File Path??? | 1 | ```-c path/to/config``` |
-| ```--prodigal``` | Prokaryote nucleotide sequence (includes microbes, bacteriophage) | ```--prodigal PRODIGAL [PRODIGAL ...]``` | file | =>1 | ```--prodigal FILE1 FILE2...```|
-| ```--fraggenescan``` | Eukaryote nucleotide sequence (includes other viruses, works all around for everything) | ```--fraggenescan FRAGGENESCAN [FRAGGENESCAN ...]``` | file | =>1 | ```--fraggenescan FILE1 FILE2...```
-| ```--super``` | Run sequence in **both** `--prodigal` and `--fraggenescan` modes | `--super SUPER [SUPER ...]` | file | =>1 | ```--super FILE1 FILE2``` |
-|     
+| ```-c``` or ```--config``` | Path to config file, command line takes priority | ```-c CONFIG``` or ```--config CONFIG``` | Path to config file | 1 | ```-c path/to/config/file``` |
+| ```--prodigal``` | Prokaryote nucleotide sequence (includes microbes, bacteriophage) | ```--prodigal PRODIGAL [PRODIGAL ...]``` | Sequence file | =>1 | ```--prodigal FILE1 FILE2...```|
+| ```--fraggenescan``` | Eukaryote nucleotide sequence (includes other viruses, works all around for everything) | ```--fraggenescan FRAGGENESCAN [FRAGGENESCAN ...]``` | Sequence file | =>1 | ```--fraggenescan FILE1 FILE2...```
+| ```--super``` | Run sequence in **both** `--prodigal` and `--fraggenescan` modes | `--super SUPER [SUPER ...]` | Sequence file | =>1 | ```--super FILE1 FILE2...``` |
+| `--prodigalgv` | Giant virus nucleotide sequence | `--prodigalgv PRODIGALGV [PRODIGALGV ...]` | Sequence file | =>1 | `--prodigalgv FILE1 FILE2...` |
+| `--phanotate` | Phage sequence | `--phanotate PHANOTATE [PHANOTATE ...]` | Sequence file | =>1 | `--phanotate  FILE1 FILE2...` | 
+| `--protein` or `--amino` | Protein Amino Acid sequence | `--protein PROTEIN [PROTEIN ...]` or `--amino PROTEIN [PROTEIN ...]` | Sequence file | =>1 | `--protein FILE1 FILE2...` or `--amino FILE1 FILE2...` | 
+| `--hmmer-tsv` | Annotations tsv file from HMMER (experimental) | `--hmmer-tsv HMMER_TSV [HMMER_TSV ...]` | Sequence file | =>1 | `--hmmer-tsv FILE1 FILE2...` |
+| `--class` | path to a tsv file which has class information for the samples. If this file is included, scripts will be included to run Pathview in R | `--class CLASS` | Path to TSV file | 1 | `--class TSV_FILE1 |
+| `--illumina` | Specifies that the given FASTQ files are from Illumina | `--illumina` | N/A | N/A | `metacerberus.py --illumina` |
+| `--nanopore` | Specifies that the given FASTQ files are from Nanopore | `--nanopore` | N/A | N/A | `metacerberus.py --nanopore` |  
+| `--pacbio` | Specifies that the given FASTQ files are from PacBio | `--pacbio` | N/A | N/A | `metacerberus.py --pacbio` | 
+
+#### &bull; **Output options:**
+
+|Argument/Option    | Function [DEFAULT]    | Usage Format    | Accepted format | # Options Accepted | Example (Type as one line)  |
+|:----------:  | :---------------------: | :------------------: | :------------------------: | :------- | :-----------------------------: |
+| `--dir-out` | path to output directory, defaults to "results-metacerberus" in current directory. [./results-metacerberus] | `--dir-out DIR_OUT` | output file path | 1 | `--dir-out path/to/output/file` |
+| `--replace` | Flag to replace existing files. [False] | `--replace` | `metacerberus.py` option | N/A | `metacerberus.py --replace` |
+| `--keep` | Flag to keep temporary files. [False] | `--keep` | `metacerberus.py` option | N/A | `metacerberus.py --keep` | 
+| `--tmpdir` | Temp directory for RAY (experimental) [system tmp dir] | `--tmpdir TMPDIR` | `metacerberus.py` option | 1 | `--tmpdir TEMPFILE1` |
+
+#### &bull; **Database options:**
+  
+|Argument/Option    | Function [DEFAULT]    | Usage Format    | Accepted format | # Options Accepted | Example (Type as one line)  |
+|:----------:  | :---------------------: | :------------------: | :------------------------: | :------- | :-----------------------------: |
+| `--hmm` | A list of databases for HMMER. Use the option `--list-db` for a list of available databases [KOFam_all] | `--hmm HMM [HMM ...]` | `metacerberus.py` option | =>1 | `metacerberus.py --hmm DATABASE1 DATABASE2...` |
+| `--db-path` | Path to folder of databases [Default: under the library path of MetaCerberus] | `--db-path DB_PATH` | path to databases folder | 1 | `--db-path path/to/databases/folder` | 
+
+#### &bull; **Optional Arguments:** 
+   
+|Argument/Option    | Function [DEFAULT]    | Usage Format    | Accepted format | # Options Accepted | Example (Type as one line)  |
+|:----------:  | :---------------------: | :------------------: | :------------------------: | :------- | :-----------------------------: |
+| `--meta` | Metagenomic nucleotide sequences **(for prodigal)** [False] | `--meta` | `metacerberus.py` option | N/A | `metacerberus.py --meta` |
+| `--scaffolds` | Sequences are treated as scaffolds [False] | `--scaffolds` | `metacerberus.py` option | N/A | `metacerberus.py --scaffolds` |  
+| `--minscore` | Score cutoff for parsing HMMER results [60] | `--minscore MINSCORE` | whole integer value | 1 | `--minscore 50` |
+| `--evalue` | E-value cutoff for parsing HMMER results [1e-09] | `--evalue EVALUE` | E-value | 1 | `--evalue [E-value]` | 
+|  `--skip-decon` | Skip decontamination step. [False] | `--skip-decon` | `metacerberus.py` option | N/A | `metacerberus.py --skip-decon` | 
+  
    
 
 
