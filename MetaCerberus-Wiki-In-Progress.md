@@ -3,19 +3,18 @@
 > [!NOTE] 
 > MetaCerberus version 1.3 is the newest version via manual install due to current Conda/Mamba issue.
 
-## About 
+## Introduction 
 MetaCerberus transforms raw sequencing (i.e. genomic, transcriptomics, metagenomics, metatranscriptomic) data into knowledge. It is a start to finish python code for versatile analysis of the Functional Ontology Assignments for Metagenomes (FOAM), KEGG, CAZy/dbCAN, VOG, pVOG, PHROG, COG, and a variety of other databases including user customized databases via Hidden Markov Models (HMM) for functional annotation for complete metabolic analysis across the tree of life (i.e., bacteria, archaea, phage, viruses, eukaryotes, and whole ecosystems). MetaCerberus also provides automatic differential statistics using DESeq2/EdgeR, pathway enrichments with GAGE, and pathway visualization with Pathview R.
 
-<p align="center">
+
 ![image](https://github.com/raw-lab/MetaCerberus/assets/171077152/60121e49-b1d6-4b68-bcea-f19863a6d356)
 
 
 ## Installation
 ### Installing MetaCerberus 1.3 manually due to Mamba/Conda issue (Newest Version)
-> [!NOTE]
-> You still need to have mamba and conda installed. Just can't use mamba/conda directly for the new version, currently. Click [here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) for Conda download instructions.
-
-> [!IMPORTANT] 
+> [!IMPORTANT]
+> You still need to have Mamba and Conda installed. Just can't use Mamba/Conda directly for the new version, currently. Click [here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) for Conda download instructions.
+>  
 > For each command given, enter the first line of the command, then press ENTER. Once the operation completes, the terminal prompt will reappear (blinking vertical line where you type). Proceed to the next line of the given command, press ENTER. Continue as such, line by line, until the entire given command has been entered.  
 
 In the command line, type: 
@@ -99,7 +98,7 @@ metacerberus.py --setup
   <img src="https://raw.githubusercontent.com/raw-lab/MetaCerberus/main/img/workflow.jpg" alt="MetaCerberus Workflow" height=600>
 </p>
 
-### General
+### General Info
 
 * MetaCerberus has **three** basic modes: 
     1. Quality Control (QC) for raw reads
@@ -318,7 +317,7 @@ To run a custom database, you need a HMM containing the protein family of intere
 > [!Important] 
 > If the MetaCerberus environment is not used, make sure the dependencies are in PATH or specified in the config file.
 
-- Run metacerberus.py with the options required for your project.
+- Run `metacerberus.py` with the options required for your project.
 
 ### Usage of ```metacerberus.py```: 
 >[!Note]
@@ -331,7 +330,7 @@ To run a custom database, you need a HMM containing the protein family of intere
 |  ```--setup``` |  Setup additional dependencies [False]  |  ```--setup``` |  N/A  | ```metacerberus.py --setup```  |  
 | ```--update``` | Update downloaded databases [False] | ```--update``` | N/A | ```metacerberus.py --update```|
 | ```--list-db``` | List available and downloaded databases [False] | ```--list-db``` | N/A | ```metacerberus.py --list-db```  | 
-| ```--download``` | Downloads selected HMMs. Use the option ```--list-db``` for a list of available databases, default is to download all available databases | ```--download [DOWNLOAD ...]``` | ```--download [.HMM FILE]``` | ```--download path/to/example/directory.hmm```  |
+| ```--download``` | Downloads selected HMMs. Use the option ```--list-db``` for a list of available databases, default is to download all available databases | ```--download [DOWNLOAD ...]``` | ```--download [.HMM FILE]``` (accepts =>1 .hmm file) | ```--download path/to/example/directory.hmm```  |
 | ```--uninstall``` | Remove downloaded databases and FragGeneScan+ [False] | ```--uninstall``` | N/A | ```metacerberus.py --uninstall``` |
 
 #### &bull; **Input File Arguments:**
@@ -348,7 +347,7 @@ To run a custom database, you need a HMM containing the protein family of intere
 >
 > If a sequence is given in [.fastq, .fq] format, one of `--nanopore`, `--illumina`, or `--pacbio` **is required.**:
 >
-> **Option format interpretation:**
+> **Option format interpretation examples:**
 >    
 > - ```--setup``` = accepts no additional options
 >
@@ -393,10 +392,21 @@ To run a custom database, you need a HMM containing the protein family of intere
 |:----------:  | :---------------------: | :------------------: | :------------------------: | :------- | :-----------------------------: |
 | `--meta` | Metagenomic nucleotide sequences **(for prodigal)** [False] | `--meta` | `metacerberus.py` option | N/A | `metacerberus.py --meta` |
 | `--scaffolds` | Sequences are treated as scaffolds [False] | `--scaffolds` | `metacerberus.py` option | N/A | `metacerberus.py --scaffolds` |  
-| `--minscore` | Score cutoff for parsing HMMER results [60] | `--minscore MINSCORE` | whole integer value | 1 | `--minscore 50` |
-| `--evalue` | E-value cutoff for parsing HMMER results [1e-09] | `--evalue EVALUE` | E-value | 1 | `--evalue [E-value]` | 
-|  `--skip-decon` | Skip decontamination step. [False] | `--skip-decon` | `metacerberus.py` option | N/A | `metacerberus.py --skip-decon` | 
-  
+| `--minscore` | Score cutoff for parsing HMMER results [60] | `--minscore MINSCORE` | whole integer value | 1 | `metacerberus.py --minscore 50` |
+| `--evalue` | E-value cutoff for parsing HMMER results [1e-09] | `--evalue EVALUE` | E-value | 1 | `metacerberus.py --evalue [E-value]` | 
+|  `--skip-decon` | Skip decontamination step. [False] | `--skip-decon` | `metacerberus.py` option | N/A | `metacerberus.py --skip-decon` |
+| `--skip-pca` | Skip PCA. [False] | `--skip-pca` | `metacerberus.py` option | N/A | `metacerberus.py --skip-pca` | 
+| `--cpus` | Number of CPUs to use per task. System will try to detect available CPUs if not specified [Auto Detect] | `--cpus CPUS` | whole integer value | 1 | `metacerberus.py --cpus 16` |
+| `--chunker` | Split files into smaller chunks, in Megabytes [Disabled by default] | `--chunker CHUNKER` | whole integer value | 1 | `metacerberus.py --chunker 300` |
+| `--grouped` | Group multiple fasta files into a single file before processing. When used with `--chunker` (see above) can improve speed | `--grouped` | `metacerberus.py` option | N/A | `metacerberus.py --grouped` | 
+| `--version` or `-v` | show the version number and exit | `--version` or `-v` | `metacerberus.py` option | N/A | `metacerberus.py --version` |
+| `-h` or `--help` | show this help message and exit | `-h` or `--help` | `metacerberus.py` option | N/A | `metacerberus.py -h` |
+| `--adapters` | FASTA File containing adapter sequences for trimming | `--adapters ADAPTERS` | FASTA file | 1 | `metacerberus.py --adapters /path/to/FASTA/file` |   
+| `--qc_seq` | FASTA File containing control sequences for decontamination | `--qc_seq QC_SEQ` | FASTA file | 1 | `metacerberus.py --qc_seq /path/to/FASTA/file` |
+
+>[!NOTE]
+> Arguments/options that start with `--` can also be set in a config file (specified via `-c`). Config file syntax allows: key=value, flag=true, stuff=[a,b,c] (for details, see [syntax](https://goo.gl/R74nmi). In general, **command-line values override config file values which override defaults.**
+
    
 
 
